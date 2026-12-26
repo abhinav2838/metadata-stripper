@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zero-Server Metadata Stripper</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Libraries loaded via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/exifr/dist/full.umd.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Client-Side Metadata Stripper</h1>
+      <p>100% private. Your photos never leave your browser.</p>
+    </header>
+
+    <!-- Drag and Drop Zone -->
+    <div id="drop-zone" class="drop-zone">
+      <p>Drag & drop JPEG/PNG images here, or <span>click to browse</span></p>
+      <input type="file" id="file-input" accept="image/jpeg, image/png" multiple hidden />
+    </div>
+
+    <!-- Brownie Points Controls -->
+    <div class="controls-panel">
+      <div class="control-group">
+        <label for="format-select">Output Format:</label>
+        <select id="format-select">
+          <option value="original">Keep Original</option>
+          <option value="image/jpeg">JPEG</option>
+          <option value="image/png">PNG</option>
+          <option value="image/webp">WebP</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label for="quality-slider">Quality: <span id="quality-val">90</span>%</label>
+        <input type="range" id="quality-slider" min="10" max="100" value="90" />
+      </div>
+
+      <div class="control-group">
+        <label for="dimension-type">Resize By:</label>
+        <select id="dimension-type">
+          <option value="width">Max Width (px)</option>
+          <option value="height">Max Height (px)</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label for="max-dimension">Max Size (px):</label>
+        <input type="number" id="max-dimension" placeholder="Original" min="50" />
+      </div>
+
+      <div class="control-group" style="justify-content: flex-end;">
+        <button id="apply-settings-btn" class="btn primary" disabled>Apply Settings</button>
+      </div>
+    </div>
+
+    <!-- Batch Download Button (Appears when 2+ files are dropped) -->
+    <div id="batch-actions" class="hidden">
+      <button id="download-zip-btn" class="btn primary">Download All as ZIP</button>
+    </div>
+
+    <!-- Results Container -->
+    <div id="results-list" class="results-list"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

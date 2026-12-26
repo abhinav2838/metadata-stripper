@@ -1,0 +1,204 @@
+* {
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background-color: #050505;
+  background-image:
+    radial-gradient(ellipse at 12% 8%, rgba(0, 229, 255, 0.16), transparent 34rem),
+    radial-gradient(ellipse at 88% 78%, rgba(0, 229, 255, 0.1), transparent 32rem),
+    linear-gradient(rgba(0, 229, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 229, 255, 0.035) 1px, transparent 1px);
+  background-size: auto, auto, 48px 48px, 48px 48px;
+  background-attachment: fixed;
+  color: #f8fafc;
+  margin: 0;
+  padding: 2rem;
+  display: flex;
+  justify-content: center;
+}
+
+.container {
+  width: 100%;
+  max-width: 800px;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+header h1 {
+  text-shadow: 0 0 24px rgba(0, 229, 255, 0.3);
+}
+
+header p {
+  color: #9ca3af;
+}
+
+.drop-zone {
+  border: 2px dashed #00e5ff;
+  border-radius: 12px;
+  padding: 3rem 1rem;
+  text-align: center;
+  background: #101010;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.drop-zone.dragover {
+  background: #082b30;
+  border-color: #67f4ff;
+}
+
+.drop-zone span {
+  color: #00e5ff;
+  text-decoration: underline;
+}
+
+.controls-panel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  background: #101010;
+  padding: 1rem 1.5rem;
+  border-radius: 10px;
+  margin-top: 1.5rem;
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  flex: 1;
+  min-width: 150px;
+}
+
+input[type="number"], select {
+  padding: 0.5rem;
+  border-radius: 6px;
+  border: 1px solid #164e56;
+  background: #050505;
+  color: white;
+}
+
+.hidden {
+  display: none !important;
+}
+
+#batch-actions {
+  margin-top: 1.5rem;
+  text-align: right;
+}
+
+.results-list {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.card {
+  background: #101010;
+  border-radius: 12px;
+  padding: 1.5rem;
+  border: 1px solid #164e56;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #164e56;
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+}
+
+.size-badge {
+  background: #083b40;
+  color: #67f4ff;
+  padding: 0.3rem 0.7rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.exif-box {
+  background: #050505;
+  padding: 1rem;
+  border-radius: 8px;
+  max-height: 200px;
+  overflow-y: auto;
+  font-family: monospace;
+  font-size: 0.85rem;
+  color: #cbd5d8;
+  margin-bottom: 1rem;
+}
+
+.btn {
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn.primary {
+  background: #00e5ff;
+  color: #050505;
+}
+
+.btn.primary:hover {
+  background: #67f4ff;
+}
+
+.btn:disabled {
+  background: #3f3f46;
+  color: #a1a1aa;
+  cursor: not-allowed;
+}
+
+/* Horizontal split inside each result card */
+.card {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+}
+
+/* Left Column: Image Thumbnail Preview */
+.card-preview {
+  width: 220px;
+  flex-shrink: 0; /* Prevents the image column from getting squished */
+  background: #050505;
+  padding: 0.75rem;
+  border-radius: 8px;
+  border: 1px solid #164e56;
+  text-align: center;
+}
+
+.card-preview img {
+  width: 100%;
+  max-height: 220px;
+  object-fit: contain; /* Keeps exact aspect ratio without cropping */
+  border-radius: 4px;
+  display: block;
+}
+
+/* Right Column: Details, EXIF, and Download Button */
+.card-details {
+  flex: 1; /* Takes up all remaining width on the right */
+  min-width: 0; /* Prevents long EXIF lines from overflowing the card */
+}
+
+/* Stack vertically on narrow mobile screens */
+@media (max-width: 650px) {
+  .card {
+    flex-direction: column;
+  }
+  .card-preview {
+    width: 100%;
+  }
+}
